@@ -8,7 +8,7 @@ import { useReducedMotion } from "../../lib/useReducedMotion";
 import "../../styles/tunnel.css";
 import LiveBadge from "../home/LiveBadge";
 import Icon from "../Icons";
-import { FeaturedFace, SLOT, WallFace, buildWalls } from "./faces";
+import { FeaturedFace, SLOT, WallFace, buildWalls, type Wall } from "./faces";
 
 /* The card tunnel: the first screen of the home page.
  *
@@ -45,6 +45,7 @@ const HALF_WIDTH = 760;
 const HALF_HEIGHT = 440;
 const PERSPECTIVE = 1000;
 const SLOTS = 8; // cards along each wall
+const PHONE_SLOTS = 5; // a shorter corridor on a tall narrow screen, where far cards are tiny
 
 type Layout = "landscape" | "portrait";
 
@@ -64,6 +65,8 @@ interface Camera {
   fx: number; // x of the featured card in front of the camera
   sw: number; // how far the line of featured cards sweeps sideways
   lz: number; // length of the repeating stretch of wall
+  hw: number; // half the width the screen shows, in the picture's own units
+  hh: number; // about half the height it shows, with room to spare
   px: number; // pointer sway, smoothed
   py: number;
   tpx: number; // pointer sway, target
@@ -75,6 +78,19 @@ interface Camera {
   needs: boolean;
   // Set once the opening glide has been set up, so new content does not replay it.
   started: boolean;
+}
+
+/* True when a wall card lies wholly outside what the screen can show. The side
+   walls sit 760 units out, so on a narrow screen the near ones are off to the
+   side and only appear once they have shrunk towards the middle. */
+function offscreen(w: Wall, z: number, hw: number, hh: number): boolean {
+  const side = w.side === "L" || w.side === "R";
+  // The far edge of the card is the one that lies closest to the middle of the screen.
+  const sf = PERSPECTIVE / (PERSPECTIVE - (z - (side ? 190 : 119)));
+  const room = 60; // for the pointer sway and the card's own thickness
+  if (side) return HALF_WIDTH * sf - room > hw;
+  const inner = Math.max(0, Math.abs(w.a) - 190);
+  return inner * sf - room > hw || HALF_HEIGHT * sf - room > hh;
 }
 
 function InsideBody({ card }: { card: TunnelCard }) {
@@ -151,11 +167,13 @@ export default function CardTunnel() {
   const data = useMemo(() => buildTunnel(content), [content]);
   const cards = data.cards;
   const N = cards.length;
-  const walls = useMemo(() => buildWalls(SLOTS, data.material), [data.material]);
+  const [layout, setLayout] = useState<Layout>(() => layoutFor(window.innerWidth, window.innerHeight));
+  // A phone has far less graphics memory than a laptop, so its corridor is shorter.
+  const slots = layout === "portrait" ? PHONE_SLOTS : SLOTS;
+  const walls = useMemo(() => buildWalls(slots, data.material), [slots, data.material]);
 
   const [cur, setCur] = useState(0);
   const [inside, setInside] = useState(false);
-  const [layout, setLayout] = useState<Layout>(() => layoutFor(window.innerWidth, window.innerHeight));
 
   const trackRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -174,6 +192,8 @@ export default function CardTunnel() {
     fx: -230,
     sw: 360,
     lz: SLOTS * SLOT,
+    hw: 640,
+    hh: 480,
     px: 0,
     py: 0,
     tpx: 0,
@@ -202,7 +222,10 @@ export default function CardTunnel() {
     const sticky = stickyRef.current;
     if (!track || !sticky) return;
     const c = cam.current;
-    c.lz = SLOTS * SLOT;
+    c.lz = slots * SLOT;
+    // Which wall cards are on screen, remembered so a card is only touched when
+    // that changes.
+    const shown = new Uint8Array(walls.length);
     // Open a little way back so the first card glides into place. Only the
     // first time: when saved content arrives a moment later the effect runs
     // again, and replaying the glide would look like a glitch.
@@ -227,9 +250,18 @@ export default function CardTunnel() {
         while (z > NEAR) z -= c.lz;
         while (z <= NEAR - c.lz) z += c.lz;
         const o = clamp((z - (NEAR - c.lz)) / (c.lz * 0.35), 0, 1) * clamp((NEAR - z) / 1000, 0, 1) * 0.7;
-        if (o < 0.01) {
-          el.style.visibility = "hidden";
+        // Cards the screen cannot reach are taken out completely, so the browser
+        // does not keep a picture of each one in graphics memory.
+        if (o < 0.01 || offscreen(w, z, c.hw, c.hh)) {
+          if (shown[i]) {
+            el.style.display = "none";
+            shown[i] = 0;
+          }
           continue;
+        }
+        if (!shown[i]) {
+          el.style.display = "";
+          shown[i] = 1;
         }
         let t: string;
         if (w.side === "L") t = `translate3d(${-HALF_WIDTH}px,${w.a}px,${z}px) rotateY(90deg)`;
@@ -280,6 +312,8 @@ export default function CardTunnel() {
         c.fx = -230;
         c.sw = 360;
       }
+      c.hw = w / (2 * c.k);
+      c.hh = (h / c.k) * 0.7;
       const pinnedAt = parseFloat(getComputedStyle(sticky).top) || 0;
       c.start = track.getBoundingClientRect().top + window.scrollY - pinnedAt;
       c.scrollable = Math.max(1, track.offsetHeight - sticky.clientHeight);
@@ -393,7 +427,7 @@ export default function CardTunnel() {
       sticky.removeEventListener("pointermove", onPointer);
       sticky.removeEventListener("pointerleave", onLeave);
     };
-  }, [walls, reduced, goTo, N]);
+  }, [walls, slots, reduced, goTo, N]);
 
   /* The detail panel is a native dialog: it traps focus, closes on Escape and
      returns focus to the button that opened it, with no code of ours. */
