@@ -343,12 +343,8 @@ export function WallFace({ wall }: { wall: Wall }) {
       return (
         <>
           <div
-            className="tf-w-photo"
-            style={{
-              backgroundPosition: wall.pos,
-              backgroundSize: `${wall.zoom}% auto`,
-              filter: wall.mono ? "grayscale(1) contrast(1.1)" : "sepia(.35) saturate(1.2)",
-            }}
+            className={wall.mono ? "tf-w-photo is-mono" : "tf-w-photo is-warm"}
+            style={{ backgroundPosition: wall.pos, backgroundSize: `${wall.zoom}% auto` }}
           />
           <div className="tf-w-name">Animesh Samal</div>
         </>

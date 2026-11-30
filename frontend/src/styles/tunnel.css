@@ -70,7 +70,6 @@
   color: var(--f-fg);
   background: var(--f-bg);
   visibility: hidden;
-  will-change: transform, opacity;
 }
 
 .tn-wall {
@@ -85,7 +84,12 @@
   margin: -188px 0 0 -300px;
   border-radius: 14px;
   cursor: pointer;
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  /* Only these seven are kept on their own graphics layer. Keeping all of the
+     wall cards there too used more memory than a phone has to give, and cards
+     stopped being drawn. A small shadow, because a large blur makes every one of
+     these layers much bigger. */
+  will-change: transform, opacity;
+  box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
 /* Soft darkness in the middle where the corridor ends, around the edges, and
@@ -955,11 +959,20 @@ html:has(.tn-dialog[open]) {
   opacity: 0.8;
 }
 
+/* The grey and warm versions are separate small pictures made once. A filter
+   would have to be applied again on every frame to every one of these cards. */
 .tf-w-photo {
   position: absolute;
   inset: 0;
-  background-image: url("/animesh-portrait.jpg");
   background-repeat: no-repeat;
+}
+
+.tf-w-photo.is-mono {
+  background-image: url("/animesh-wall-mono.jpg");
+}
+
+.tf-w-photo.is-warm {
+  background-image: url("/animesh-wall-sepia.jpg");
 }
 
 .tf-w-name {

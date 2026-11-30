@@ -162,6 +162,25 @@ sideways, and tucks the status badge under it. An earlier version dropped the
 index, the badge and half the cards on phones, which made the phone feel like a
 different site.
 
+**The tunnel has to fit in a phone's graphics memory, so most cards are not kept.**
+Every card is its own graphics layer, and a phone draws at three times the
+pixel density of a desktop screen, so a hundred and twelve wall cards plus the
+front cards came to roughly 380 MB on an iPhone-sized screen. Phones have far
+less to give than that, and the result is cards that are drawn late, drawn in
+the wrong place, or not drawn at all. Four changes, none of which alters how the
+desktop looks. Wall cards that lie wholly outside what the screen can show are
+taken out of the page for as long as that is true (on a narrow screen that is
+all of the near side-wall cards). A tall narrow screen gets a corridor five
+cards long instead of eight. Only the seven front cards ask to keep their own
+layer; the walls no longer do. The 90 pixel blurred shadow on the front cards is
+now a small one, because a large blur makes every layer bigger. The wall photos
+used a CSS filter, which has to be redone on every frame; they are now two small
+pictures, one grey and one warm, made once. Measured with the same script before
+and after: the estimate for an iPhone-sized screen falls from about 380 MB to
+about 205 MB, and in a phone-sized Safari engine the frame rate roughly doubles.
+Cost: the walls on a phone are sparser, and the numbers above are estimates, not
+a reading from a real phone.
+
 **The site always has its words built in; saved content only overrides them.**
 The pages ship with their content compiled in (`content/profile.ts`), and
 `/api/content` is laid over it field by field. Rejected: making the API the only
