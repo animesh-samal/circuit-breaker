@@ -134,6 +134,9 @@ jobs:
           tags: circuit-breaker/api:ci
           cache-from: type=gha,scope=api
           cache-to: type=gha,scope=api,mode=max
+          # Always rebuild the last stage. It is the one that patches the operating
+          # system packages, and a saved copy of it keeps the old, vulnerable ones.
+          no-cache-filters: runtime
 
       - name: Build web image
         if: needs.changes.outputs.frontend == 'true'
@@ -145,6 +148,9 @@ jobs:
           tags: circuit-breaker/web:ci
           cache-from: type=gha,scope=web
           cache-to: type=gha,scope=web,mode=max
+          # Always rebuild the last stage. It is the one that patches the operating
+          # system packages, and a saved copy of it keeps the old, vulnerable ones.
+          no-cache-filters: runtime
 
       # Trivy runs from its official image rather than the marketplace action.
       # Two reasons:

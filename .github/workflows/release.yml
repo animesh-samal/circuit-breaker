@@ -101,6 +101,9 @@ jobs:
             BUILD_TIME=${{ steps.v.outputs.iso }}
           cache-from: type=gha,scope=api
           cache-to: type=gha,scope=api,mode=max
+          # Always rebuild the last stage. It is the one that patches the operating
+          # system packages, and a saved copy of it keeps the old, vulnerable ones.
+          no-cache-filters: runtime
 
       - name: Build and push web
         uses: docker/build-push-action@v6
@@ -113,6 +116,9 @@ jobs:
             GIT_TAG=${{ steps.v.outputs.tag }}
           cache-from: type=gha,scope=web
           cache-to: type=gha,scope=web,mode=max
+          # Always rebuild the last stage. It is the one that patches the operating
+          # system packages, and a saved copy of it keeps the old, vulnerable ones.
+          no-cache-filters: runtime
 
       # The node is found by tag rather than by a stored instance ID, so
       # replacing it does not require touching repository settings.
