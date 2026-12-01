@@ -44,7 +44,7 @@ export function FeaturedFace({ card, data }: { card: TunnelCard; data: TunnelDat
                 <div className="tf-hd tf-hd--xl">
                   Hi, I&rsquo;m <i>Animesh.</i>
                 </div>
-                <p className="tf-sm">I build and look after the pipelines that put code in front of users.</p>
+                <p className="tf-sm">I build data pipelines, AI systems, and the pipelines that ship them.</p>
                 <span className="tf-pill">Say hello</span>
               </div>
             </div>
@@ -61,12 +61,12 @@ export function FeaturedFace({ card, data }: { card: TunnelCard; data: TunnelDat
             <div className="tf-nv">
               <span>{data.job.company}</span>
               <span>
-                {data.job.stack.slice(0, 3).map((s) => (
+                {data.workTags.map((s) => (
                   <span key={s}>{s}</span>
                 ))}
               </span>
             </div>
-            <div className="tf-hd tf-hd--l">{data.job.role}</div>
+            <div className="tf-hd tf-hd--l">{data.cardRole}</div>
             <div className="tf-big tf-deloitte-num">
               {data.second.value}
               <small> {data.second.label}</small>
@@ -90,7 +90,7 @@ export function FeaturedFace({ card, data }: { card: TunnelCard; data: TunnelDat
             <div className="tf-nv">
               <span>{data.job.company}</span>
               <span>
-                {data.job.stack.slice(0, 3).map((s) => (
+                {data.numbersTags.map((s) => (
                   <span key={s}>{s}</span>
                 ))}
               </span>

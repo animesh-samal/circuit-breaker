@@ -21,19 +21,21 @@ export default function About() {
               tilt angles.
             </p>
             <p>
-              I joined Deloitte in October 2024 on the data side, and drifted
-              toward the part nobody else wanted: why releases broke, why merges
-              conflicted, why deploying took thirty minutes of somebody&rsquo;s
-              afternoon. That turned into owning the pipeline, then the branching
-              strategy, then the release process for the team.
+              I joined Deloitte in October 2024 on the data side. I moved Python
+              ETL onto Spark and Databricks, fixed jobs that scan up to 2.6
+              billion rows, and built an agentic AI platform on Amazon Bedrock.
+              I also took ownership of releases, the branching strategy and
+              CI/CD, because deploying had taken thirty minutes of somebody&rsquo;s
+              afternoon. I am one person who builds the data and AI systems and
+              also ships them.
             </p>
 
             <h3>What I&rsquo;m doing now</h3>
             <p>
-              Learning the parts of this discipline I hadn&rsquo;t touched at work
-              &mdash; Terraform, Kubernetes, and running production infrastructure
-              end to end &mdash; by building and operating this site rather than
-              reading about them.
+              Going deeper on agentic AI and data platforms at work. Outside work I
+              keep running this site, Circuit Breaker, as a production lab:
+              Terraform, Kubernetes and a real release pipeline that I operate end
+              to end.
             </p>
           </Reveal>
 

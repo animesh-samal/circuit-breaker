@@ -104,6 +104,7 @@ export function projectTagline(project: Pick<SiteProject, "tagline" | "blurb">):
 
 const TAGLINES: Record<string, string> = {
   "Circuit Breaker": "A cluster I run myself, end to end.",
+  "PipelineOps AI": "Pipeline logs in, cited root cause out.",
   SolarOptimate: "Weather data in, best tilt angle out.",
 };
 

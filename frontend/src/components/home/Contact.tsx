@@ -18,7 +18,7 @@ export default function Contact() {
             eyebrow="Contact"
             title="Have a role in mind?"
             accent="Let’s talk."
-            lead="Open to DevOps, platform, and SRE roles. Based in Hyderabad, happy with remote or hybrid. I reply within a day."
+            lead="Open to data engineering, AI engineering, DevOps, platform and SRE roles. Based in Hyderabad, happy with remote or hybrid. I reply within a day."
           />
 
           <ul className="contact-list">

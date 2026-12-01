@@ -162,6 +162,21 @@ sideways, and tucks the status badge under it. An earlier version dropped the
 index, the badge and half the cards on phones, which made the phone feel like a
 different site.
 
+**The site says three things, and the formal title is kept apart from the label.** It
+used to present one role, DevOps engineer. The work is data engineering, agentic
+AI and DevOps, so the title, the hero line, the intro card, About, the skills,
+the journey and the projects now cover all three, and DevOps is one of them
+rather than the label. The formal title is "AI and Data Engineer I" and appears
+where a formal title does (the experience entry and the detail panel). The cards
+and the page title use the shorter "AI and Data Engineer", made by one small
+function from the same field, so there is still one place to edit it.
+Certifications and the award live in `profile.ts` and not in the content the
+admin panel edits, because they rarely change and a new editor for them would be
+more code than the lines it saves. A certification gets a link by adding a `url`
+to its entry. The job's list of bullets may now be sixteen long, up from twelve,
+so the admin panel can save the experience that ships with the site, which has
+thirteen.
+
 **Phones get a stack of cards, not the tunnel.** Making the tunnel lighter helped
 but a phone is still the wrong place for it: it drew late and cut off cards, and
 a phone held upright cannot show a corridor the way a wide screen can. So on a

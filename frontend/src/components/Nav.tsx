@@ -22,7 +22,7 @@ const ITEMS: Item[] = [
 
 // "home" and "writing" are watched too, so the highlight clears over the tunnel
 // and the writing teaser instead of sticking to whichever link was last.
-const WATCHED = ["home", "about", "experience", "skills", "projects", "writing", "contact"];
+const WATCHED = ["home", "about", "experience", "certifications", "skills", "projects", "writing", "contact"];
 
 /* Which home section sits under the reading line. The root margin shrinks the
  * viewport to a thin band 40% of the way down, so exactly one section crosses

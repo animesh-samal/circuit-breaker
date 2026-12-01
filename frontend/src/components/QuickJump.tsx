@@ -36,6 +36,7 @@ const SECTIONS: Array<[string, string, string]> = [
   ["about", "About", "bio story background"],
   ["journey", "Journey", "history timeline path"],
   ["experience", "Experience", "work job deloitte education degree"],
+  ["certifications", "Certifications", "certificates azure google informatica award recognition applause"],
   ["skills", "Skills", "tools stack tech"],
   ["projects", "Projects", "work portfolio solaroptimate circuit breaker"],
   ["writing", "Writing", "blog posts articles"],

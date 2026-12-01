@@ -269,7 +269,7 @@ export function ExperienceEditor({
           <TextInput label="Company" value={job.company} max={200} onChange={(v) => onJob({ ...job, company: v })} />
           <TextInput label="Role" value={job.role} max={200} onChange={(v) => onJob({ ...job, role: v })} />
           <TextInput label="Dates" value={job.dates} max={60} hint="For example: Oct 2024 — present" onChange={(v) => onJob({ ...job, dates: v })} />
-          <StringList label="What I did" noun="Point" values={job.points} max={12} onChange={(points) => onJob({ ...job, points })} />
+          <StringList label="What I did" noun="Point" values={job.points} max={16} onChange={(points) => onJob({ ...job, points })} />
           <ChipsInput label="Tools" values={job.stack} onChange={(stack) => onJob({ ...job, stack })} />
         </div>
       </fieldset>
