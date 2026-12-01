@@ -2,12 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { Link } from "react-router-dom";
 
 import { CV } from "../../content/profile";
-import { buildTunnel, type TunnelCard } from "../../content/tunnel";
+import { buildTunnel } from "../../content/tunnel";
 import { useContent } from "../../lib/content";
+import { useCompact } from "../../lib/useCompact";
 import { useReducedMotion } from "../../lib/useReducedMotion";
 import "../../styles/tunnel.css";
 import LiveBadge from "../home/LiveBadge";
 import Icon from "../Icons";
+import CardStack from "./CardStack";
+import InsideDialog from "./InsideDialog";
 import { FeaturedFace, SLOT, WallFace, buildWalls, type Wall } from "./faces";
 
 /* The card tunnel: the first screen of the home page.
@@ -35,9 +38,10 @@ import { FeaturedFace, SLOT, WallFace, buildWalls, type Wall } from "./faces";
  * elements, because re-rendering a hundred cards sixty times a second in React
  * would be far slower than it needs to be.
  *
- * There is one tunnel for every screen. Only the scale and a few offsets change
- * with the shape of the screen (see measure below), never the content, the
- * controls or the number of cards. */
+ * Every screen wide enough for it gets this same tunnel; only the scale and a
+ * few offsets change with its shape (see measure below). Phones and other small
+ * screens get CardStack instead, the same seven cards without the 3D, because
+ * the tunnel is too heavy for them to draw (see docs/decisions.md). */
 
 const FEATURE_GAP = 720; // distance between featured cards along the corridor
 const NEAR = 180; // cards are removed once they pass this close to the camera
@@ -93,74 +97,7 @@ function offscreen(w: Wall, z: number, hw: number, hh: number): boolean {
   return inner * sf - room > hw || HALF_HEIGHT * sf - room > hh;
 }
 
-function InsideBody({ card }: { card: TunnelCard }) {
-  const { inside } = card;
-  return (
-    <>
-      <h2 id="tn-dialog-title" className="tn-dialog-title">
-        {card.name}
-      </h2>
-      <p className="tn-dialog-sub">{inside.sub}</p>
-
-      {inside.paragraphs?.map((p) => (
-        <p key={p} className="tn-dialog-text">
-          {p}
-        </p>
-      ))}
-
-      {inside.points && (
-        <ul className="tn-dialog-points">
-          {inside.points.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-      )}
-
-      {inside.flow && <p className="tn-dialog-flow mono">{inside.flow}</p>}
-
-      {inside.facts && (
-        <dl className="tn-dialog-facts">
-          {inside.facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      {inside.chips && (
-        <ul className="chips" aria-label="Tools">
-          {inside.chips.map((c) => (
-            <li className="chip" key={c}>
-              {c}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {inside.links && inside.links.length > 0 && (
-        <div className="tn-dialog-links">
-          {inside.links.map((l) =>
-            l.internal ? (
-              <Link key={l.label} to={l.href} className="btn btn-ghost">
-                {l.label}
-                <Icon name="arrow-right" size={14} />
-              </Link>
-            ) : (
-              <a key={l.label} href={l.href} className="btn btn-ghost">
-                {l.label}
-                <Icon name="arrow-up-right" size={14} />
-              </a>
-            ),
-          )}
-        </div>
-      )}
-    </>
-  );
-}
-
-export default function CardTunnel() {
+function Tunnel() {
   const reduced = useReducedMotion();
   // The cards follow the saved content: add a project and it gets a card.
   const content = useContent();
@@ -178,7 +115,6 @@ export default function CardTunnel() {
   const trackRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const indexRef = useRef<HTMLUListElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const wallEls = useRef<Array<HTMLDivElement | null>>([]);
   const featEls = useRef<Array<HTMLDivElement | null>>([]);
   const curRef = useRef(0);
@@ -429,15 +365,6 @@ export default function CardTunnel() {
     };
   }, [walls, slots, reduced, goTo, N]);
 
-  /* The detail panel is a native dialog: it traps focus, closes on Escape and
-     returns focus to the button that opened it, with no code of ours. */
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (inside && !dialog.open) dialog.showModal();
-    if (!inside && dialog.open) dialog.close();
-  }, [inside]);
-
   /* On a tall screen the index is a row of chips that scrolls sideways; keep
      the current one in view. Scrolling the row directly, not scrollIntoView,
      so the page itself never moves. */
@@ -560,22 +487,13 @@ export default function CardTunnel() {
         </div>
       </div>
 
-      <dialog
-        ref={dialogRef}
-        className="tn-dialog"
-        aria-labelledby="tn-dialog-title"
-        onClose={() => setInside(false)}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) setInside(false);
-        }}
-      >
-        <div className="tn-dialog-panel">
-          <button type="button" className="tn-dialog-close" aria-label="Close" onClick={() => setInside(false)}>
-            <Icon name="close" size={16} />
-          </button>
-          <InsideBody card={card} />
-        </div>
-      </dialog>
+      <InsideDialog card={card} open={inside} onClose={() => setInside(false)} />
     </section>
   );
+}
+
+/* Wide screens get the 3D tunnel. Phones and other small screens get a plain
+   stack of the same cards, which is lighter to draw and easier to move through. */
+export default function CardTunnel() {
+  return useCompact() ? <CardStack /> : <Tunnel />;
 }
