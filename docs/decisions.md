@@ -541,6 +541,16 @@ fails if it disagrees with `package.json`. `install` silently resolves new
 versions, so CI can pass against dependencies that never existed on any
 developer's machine.
 
+**The last stage of each image is never taken from the build cache.** Both images
+patch the operating system's packages in their last stage (`apk upgrade`,
+`apt-get upgrade`). The build cache keys a step on its text and the base image, so
+once that step had run, every later build reused it and kept the packages of that
+day. Then the scan flagged an OpenSSL fix that Alpine had already released, on a
+change that touched nothing near it. The last stage is now always rebuilt
+(`no-cache-filters`). Cost: a few seconds and a small download on every build. The
+slow stage, the one that installs the dependencies and builds the app, is still
+cached.
+
 **Trivy with `ignore-unfixed`.** A CVE with no available fix is noise, not a gate
 — blocking on it teaches people to bypass the scanner.
 
