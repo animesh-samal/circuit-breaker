@@ -1,6 +1,7 @@
 import { useContent } from "../../lib/content";
 import Reveal from "../Reveal";
 import { SectionHead } from "../SectionHead";
+import Credentials from "./Credentials";
 
 export default function Experience() {
   const { job, education } = useContent();
@@ -42,6 +43,8 @@ export default function Experience() {
                 <p className="job-detail">{education.detail}</p>
               </div>
             </article>
+
+            <Credentials />
           </div>
         </Reveal>
       </div>

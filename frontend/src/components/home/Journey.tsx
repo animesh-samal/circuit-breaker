@@ -10,9 +10,9 @@ import { SectionHead } from "../SectionHead";
 
 /* The journey map.
  *
- * Six stops joined by a road. On a wide screen the stops snake across two rows
- * of three, left to right and then back, with a rounded bend at the end of the
- * first row; on a phone they stack, with the road running straight down the
+ * A handful of stops joined by a road. On a wide screen the stops snake across
+ * rows of three, left to right and then back, with a rounded bend at the end of
+ * each full row; on a phone they stack, with the road running straight down the
  * left. Hovering a stop lights the road up to it, sends a dot along the lit
  * part and fades the stops still ahead.
  *
@@ -208,7 +208,7 @@ export default function Journey() {
             eyebrow="Journey"
             title="How I got"
             accent="here."
-            lead="From an electronics degree to running my own Kubernetes cluster. Hover over or tap any stop to trace the road."
+            lead="From an electronics degree to Spark pipelines, agentic AI and my own Kubernetes cluster. Hover over or tap any stop to trace the road."
           />
         </Reveal>
 

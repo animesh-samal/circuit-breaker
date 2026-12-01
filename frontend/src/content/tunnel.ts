@@ -62,6 +62,11 @@ export interface TunnelData {
   second: Stat;
   job: Job;
   skillChips: string[];
+  /* A few tools for the small tags on the work and numbers cards. */
+  workTags: string[];
+  numbersTags: string[];
+  /* The job title as the cards show it, without the "I". */
+  cardRole: string;
   material: WallMaterial;
 }
 
@@ -75,7 +80,7 @@ export const WALL_CODE: string[][] = [
   ["$ kubectl rollout status", 'deployment "web" successfully', "rolled out"],
 ];
 
-export const WALL_STACK = ["CI/CD", "Terraform", "AWS", "Kubernetes", "Docker", "Python", "SQL", "Git"];
+export const WALL_STACK = ["PySpark", "Databricks", "Bedrock", "CI/CD", "Terraform", "AWS", "Kubernetes", "Python"];
 
 const MAX_PROJECT_CARDS = 4;
 const NO_STAT: Stat = { value: "", label: "" };
@@ -83,6 +88,19 @@ const NO_STAT: Stat = { value: "", label: "" };
 /* "Deloitte USI — AI & Data" -> "Deloitte USI". */
 function shortName(company: string): string {
   return company.split(/\s[—–·|-]\s/)[0]?.trim() || company;
+}
+
+/* "AI and Data Engineer I · deployment lead" -> "AI and Data Engineer · deployment
+   lead". The formal title carries the "I"; the cards use the plain form. */
+function cardRole(role: string): string {
+  return role.replace(/\bEngineer I\b/, "Engineer");
+}
+
+/* The tools from `wanted` that the job lists, in that order. If the job lists
+   none of them (the content was edited), its own first few instead. */
+function pickTags(stack: string[], wanted: string[], fallback: number): string[] {
+  const found = wanted.filter((t) => stack.includes(t));
+  return found.length > 0 ? found : stack.slice(0, fallback);
 }
 
 /* "Deploy time, down from 25–30 minutes" -> "Deploy time". */
@@ -132,7 +150,9 @@ export function buildTunnel(content: SiteContent): TunnelData {
   const second = stats[1] ?? lead;
 
   const skillItems = skill_groups.flatMap((g) => g.items);
-  const skillChips = skillItems.slice(0, 15);
+  // Two from each group, so the chips show every area and not only the first group.
+  const skillChips = skill_groups.flatMap((g) => g.items.slice(0, 2)).slice(0, 15);
+  const role = cardRole(job.role);
 
   const cards: TunnelCard[] = [
     {
@@ -140,12 +160,12 @@ export function buildTunnel(content: SiteContent): TunnelData {
       face: "hello",
       name: "Hello",
       kind: "Intro",
-      say: "DevOps engineer in Hyderabad. Open to work.",
+      say: "AI, data and DevOps engineer in Hyderabad. Open to work.",
       tone: 0,
       inside: {
         sub: "Intro",
         paragraphs: [
-          "I build and look after the pipelines that put code in front of users. Data engineer and deployment lead at Deloitte USI, based in Hyderabad.",
+          "I build data pipelines, AI systems and the pipelines that ship them. AI and Data Engineer I at Deloitte USI, based in Hyderabad.",
         ],
         facts: availability.map(({ label, value }) => ({ label, value })),
         chips: HERO_STACK,
@@ -156,7 +176,7 @@ export function buildTunnel(content: SiteContent): TunnelData {
       face: "work",
       name: shortName(job.company),
       kind: `Work · ${job.dates}`,
-      say: job.role,
+      say: role,
       tone: 0,
       inside: {
         sub: `${job.company} · ${job.dates}`,
@@ -186,7 +206,7 @@ export function buildTunnel(content: SiteContent): TunnelData {
       face: "skills",
       name: "Skills",
       kind: "Stack",
-      say: "Pipelines, containers, clusters and cloud.",
+      say: "Data, AI, pipelines, clusters and cloud.",
       tone: 0,
       inside: {
         sub: "Skills, grouped",
@@ -201,7 +221,7 @@ export function buildTunnel(content: SiteContent): TunnelData {
       say: "I reply within a day.",
       tone: 0,
       inside: {
-        sub: "Open to DevOps, platform and SRE roles",
+        sub: "Open to data engineering, AI engineering, DevOps, platform and SRE roles",
         paragraphs: ["Based in Hyderabad, happy with remote or hybrid. I reply within a day."],
         flow: EMAIL,
         facts: availability
@@ -220,5 +240,8 @@ export function buildTunnel(content: SiteContent): TunnelData {
     phrases: [...FOCUS, ...skill_groups.map((g) => g.title), ...skillItems.slice(0, 10)],
   };
 
-  return { cards, lead, second, job, skillChips, material };
+  const workTags = pickTags(job.stack, ["PySpark", "Databricks", "Amazon Bedrock", "GitLab CI"], 4);
+  const numbersTags = pickTags(job.stack, ["GitLab CI", "GitHub Actions", "SAST"], 3);
+
+  return { cards, lead, second, job, skillChips, workTags, numbersTags, cardRole: role, material };
 }

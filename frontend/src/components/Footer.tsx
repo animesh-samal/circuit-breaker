@@ -18,7 +18,7 @@ export default function Footer() {
             </span>
             <span className="brand-name">Animesh Samal</span>
           </Link>
-          <p className="footer-note">DevOps Engineer · Hyderabad. Built and operated by me.</p>
+          <p className="footer-note">AI, data and DevOps engineer · Hyderabad. Built and operated by me.</p>
         </div>
 
         <nav aria-label="Footer" className="footer-links">

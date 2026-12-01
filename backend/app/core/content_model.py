@@ -69,7 +69,7 @@ class Job(_Strict):
     company: Line
     role: Line
     dates: Label
-    points: Annotated[list[Paragraph], Field(min_length=1, max_length=12)]
+    points: Annotated[list[Paragraph], Field(min_length=1, max_length=16)]
     stack: Annotated[list[Tag], Field(max_length=24)]
 
 

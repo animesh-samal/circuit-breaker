@@ -106,6 +106,24 @@ def test_list_sizes_are_limited() -> None:
         SiteContent(projects=[Project(**_project(id=f"p{i}")) for i in range(41)])
 
 
+def _job(points: int) -> dict[str, Any]:
+    return {
+        "company": "Company",
+        "role": "Role",
+        "dates": "2024 to now",
+        "points": [f"Bullet {i}." for i in range(points)],
+        "stack": ["Python"],
+    }
+
+
+def test_a_job_may_list_sixteen_bullets_and_no_more() -> None:
+    # The built-in experience has thirteen. The limit is above that so the admin
+    # panel can save the content that ships with the site, and still bounded.
+    assert len(SiteContent(job=_job(16)).job.points) == 16  # type: ignore[arg-type, union-attr]
+    with pytest.raises(ValidationError):
+        SiteContent(job=_job(17))  # type: ignore[arg-type]
+
+
 def test_the_journey_cannot_be_emptied() -> None:
     with pytest.raises(ValidationError):
         SiteContent(journey=[])

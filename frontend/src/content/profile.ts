@@ -27,9 +27,27 @@ export const AVAILABILITY: Array<{ label: string; value: string; ok?: boolean }>
 
 /* What I work on, in short phrases. The card tunnel uses them as headlines on its
    wall cards. */
-export const FOCUS = ["CI/CD pipelines", "Kubernetes on AWS", "Terraform", "release engineering"];
+export const FOCUS = [
+  "Spark pipelines",
+  "Agentic AI",
+  "CI/CD pipelines",
+  "Delta Lake",
+  "Kubernetes on AWS",
+  "Terraform",
+  "release engineering",
+];
 
-export const HERO_STACK = ["Kubernetes", "Terraform", "AWS", "Docker", "GitHub Actions", "GitLab CI", "Python"];
+export const HERO_STACK = [
+  "Python",
+  "PySpark",
+  "Databricks",
+  "Amazon Bedrock",
+  "LangGraph",
+  "Kubernetes",
+  "Terraform",
+  "AWS",
+  "GitLab CI",
+];
 
 /* Every figure here is lifted from the Deloitte bullets below. A stat card with
    a number that is not backed by the CV is the fastest way to lose a reader. */
@@ -38,20 +56,48 @@ export const STATS: Array<{ value: string; label: string }> = [
   { value: "20+", label: "Staging and production releases led" },
   { value: "80–90%", label: "Fewer merge-conflict issues" },
   { value: "100+", label: "Exposed-credential findings fixed" },
+  { value: "2.6B rows", label: "In the workloads where I fixed out-of-memory failures" },
+  { value: "80%+", label: "Test coverage, enforced as a CI gate" },
 ];
 
 export const JOB = {
   company: "Deloitte USI — AI & Data",
-  role: "Data engineer · deployment lead",
+  /* The formal title is "AI and Data Engineer I". The tunnel card shows the
+     shorter "AI and Data Engineer · deployment lead" (see tunnel.ts). */
+  role: "AI and Data Engineer I · deployment lead",
   dates: "Oct 2024 — present",
   points: [
+    "Migrated legacy ETL to Apache Spark and PySpark on Databricks and Delta Lake using a medallion architecture, and re-architected a monolithic system into parameterized, metadata-driven PySpark components across nine healthcare file types.",
+    "Fixed recurring out-of-memory failures on workloads scanning 2.6 billion rows by moving client-side loading to distributed Spark, with partitioning, caching and join tuning.",
+    "Maintained Python ETL pipelines processing 100–300 GB of healthcare data per month, with transformation logic in Python and SQL.",
+    "Built an agentic AI platform on Amazon Bedrock with Claude and LangGraph, exposed through FastAPI, with tool-calling agents, stateful workflows, retries, human-in-the-loop approval and retrieval-augmented generation (RAG).",
+    "Built data validation and reconciliation, with Pytest unit and integration tests above 80% coverage, enforced as CI gates.",
     "Built and maintained GitLab CI pipelines automating build, test and deployment, cutting deployment time from 25–30 minutes to under two minutes.",
     "Designed and enforced the Git branching strategy and repository structure, leading 20+ staging and production releases across a 5–8 person team and reducing merge-conflict issues by 80–90%.",
+    "Designed CI/CD with GitHub Actions for an internal platform product, deploying containers to AWS ECS Fargate with SonarQube quality gates and GitHub Advanced Security scanning.",
     "Identified and remediated 100+ exposed-credential findings and resolved the corresponding SAST pipeline failures.",
-    "Maintained Python ETL pipelines processing 100–300 GB of healthcare data per month, with transformation logic in Python and SQL.",
+    "Secured PHI and PII data with least-privilege IAM, encryption, access controls and lineage.",
+    "Set up observability: structured logging, metrics and anomaly alerts into Slack and Teams, plus on-call incident response and root-cause analysis.",
+    "Maintained and troubleshot cloud-native applications on Microsoft Azure and Azure Kubernetes Service (2 years), and administered Windows Server and Linux servers for production workloads (2 years).",
     "Worked with AWS S3 and Secrets Manager for credential and data handling across pipeline-integrated systems.",
   ],
-  stack: ["GitLab CI", "Git", "Python", "SQL", "AWS S3", "Secrets Manager", "SAST"],
+  stack: [
+    "Python",
+    "SQL",
+    "PySpark",
+    "Databricks",
+    "Delta Lake",
+    "Airflow",
+    "Snowflake",
+    "AWS",
+    "Azure",
+    "AKS",
+    "Amazon Bedrock",
+    "LangGraph",
+    "GitLab CI",
+    "GitHub Actions",
+    "SAST",
+  ],
 };
 
 export const EDUCATION = {
@@ -63,10 +109,62 @@ export const EDUCATION = {
 
 export const SKILL_GROUPS: Array<{ title: string; items: string[] }> = [
   {
+    title: "Data engineering",
+    items: [
+      "PySpark",
+      "Apache Spark",
+      "Databricks",
+      "Unity Catalog",
+      "Delta Lake",
+      "Databricks Workflows",
+      "Databricks SQL",
+      "Medallion architecture",
+      "Apache Airflow",
+      "Snowflake",
+      "AWS Glue",
+      "ETL and ELT",
+      "Data modelling",
+      "Data validation and reconciliation",
+      "Apache Kafka",
+      "Apache Flink",
+    ],
+  },
+  {
+    title: "AI and ML",
+    items: [
+      "Amazon Bedrock",
+      "Claude",
+      "LangGraph",
+      "LangChain",
+      "DSPy",
+      "RAG",
+      "Embeddings",
+      "Vector search (pgvector)",
+      "Text-to-SQL",
+      "Multi-agent systems",
+      "Prompt orchestration",
+      "Azure OpenAI",
+      "MLflow",
+      "Model Registry",
+      "Model Serving",
+      "SageMaker",
+      "Azure ML",
+      "PyTorch",
+      "Transformers",
+      "scikit-learn",
+      "XGBoost",
+      "SHAP",
+      "OpenCV",
+    ],
+  },
+  {
     title: "CI/CD & release",
     items: [
       "GitLab CI",
       "GitHub Actions",
+      "ArgoCD",
+      "SonarQube",
+      "GitHub Advanced Security",
       "Pipeline design",
       "Semantic versioning",
       "Tag-triggered deploys",
@@ -97,8 +195,9 @@ export const SKILL_GROUPS: Array<{ title: string; items: string[] }> = [
     items: ["Terraform", "Remote state", "State locking", "Reusable modules", "Plan and apply in CI"],
   },
   {
-    title: "AWS",
+    title: "Cloud",
     items: [
+      "AWS",
       "EC2",
       "VPC",
       "IAM",
@@ -109,11 +208,27 @@ export const SKILL_GROUPS: Array<{ title: string; items: string[] }> = [
       "ECR",
       "DynamoDB",
       "Cost Explorer",
+      "Lambda",
+      "EKS",
+      "ECS Fargate",
+      "Glue",
+      "Bedrock",
+      "SageMaker",
+      "Windows Server",
+      "Linux administration",
     ],
   },
   {
+    title: "Microsoft Azure",
+    items: ["AKS", "Azure DevOps", "Azure Blob Storage", "Azure ML", "Synapse", "Microsoft Fabric"],
+  },
+  {
+    title: "Backend",
+    items: ["FastAPI", "AsyncIO", "WebSockets", "REST APIs", "Microservices"],
+  },
+  {
     title: "Languages",
-    items: ["Python", "SQL", "Bash", "TypeScript", "C++", "YAML"],
+    items: ["Python", "SQL", "Bash", "TypeScript", "Java", "C++", "YAML"],
   },
   {
     title: "Practice",
@@ -124,9 +239,39 @@ export const SKILL_GROUPS: Array<{ title: string; items: string[] }> = [
       "SAST remediation",
       "Code review",
       "Runbooks",
+      "Pytest and test automation",
+      "On-call incident response",
+      "Root-cause analysis",
     ],
   },
 ];
+
+/* Certifications and recognition. These are not part of the content the admin
+   panel edits, so changing them is an edit to this file.
+
+   TODO: add the verification link for each certification as `url` once I have
+   them. A card with no `url` is shown without a link. */
+export interface Certification {
+  issuer: string;
+  name: string;
+  /* The exam code, where there is one. */
+  code?: string;
+  url?: string;
+}
+
+export const CERTIFICATIONS: Certification[] = [
+  { issuer: "Microsoft Certified", name: "DevOps Engineer Expert", code: "AZ-400" },
+  { issuer: "Microsoft Certified", name: "Azure Administrator Associate", code: "AZ-104" },
+  { issuer: "Google Cloud", name: "Professional Machine Learning Engineer" },
+  { issuer: "Informatica", name: "IDMC Associate" },
+];
+
+export const RECOGNITION = {
+  title: "Applause Award",
+  by: "Deloitte",
+  theme: "Collaborate for Measurable Impact",
+  reason: "For significantly elevating the team's DevOps capabilities by building a robust CI/CD pipeline.",
+};
 
 export interface Project {
   tag: string;
@@ -154,7 +299,17 @@ export const PROJECTS: Project[] = [
     live: "/infrastructure",
   },
   {
-    tag: "02 · Thesis",
+    tag: "02 · DataOps copilot",
+    title: "PipelineOps AI",
+    blurb:
+      "A retrieval-augmented DataOps copilot. A RAG application on Amazon Bedrock over pipeline logs, runbooks and past incidents, using Titan embeddings and PostgreSQL pgvector for semantic search. It returns grounded root-cause analysis with citations, through FastAPI services and a React dashboard shipped through GitHub Actions.",
+    flow: "pipeline logs + runbooks → Titan embeddings → pgvector → Bedrock (Claude) → cited root cause",
+    stack: ["Python", "Amazon Bedrock", "pgvector", "FastAPI", "React", "GitHub Actions"],
+    // TODO: add `source` with the repository link once I have one. Without it
+    // the card has no Source button.
+  },
+  {
+    tag: "03 · Thesis",
     title: "SolarOptimate",
     blurb:
       "Undergraduate thesis. Predicting the optimal tilt angle for solar panels from meteorological data using gradient-boosted trees, to raise collected irradiance over a fixed-angle baseline.",
@@ -201,9 +356,9 @@ export const JOURNEY: JourneyStop[] = [
     when: "Oct 2024",
     title: "Joined Deloitte",
     place: "Deloitte USI · AI & Data",
-    text: "Started on the data side, looking after Python ETL pipelines for healthcare data.",
+    text: "Started on the data side, looking after Python ETL pipelines for healthcare data. Moved them to PySpark on Databricks, and handled workloads of up to 2.6 billion rows.",
     stat: { value: "100–300 GB", label: "of data a month" },
-    tags: ["Python", "SQL", "AWS S3"],
+    tags: ["Python", "SQL", "PySpark", "Databricks", "AWS S3"],
     icon: "briefcase",
   },
   {
@@ -216,10 +371,26 @@ export const JOURNEY: JourneyStop[] = [
     icon: "branch",
   },
   {
+    when: "At Deloitte",
+    title: "Built agentic AI at work",
+    place: "Agentic AI platform",
+    text: "Built an agentic AI platform on Amazon Bedrock with LangGraph and retrieval-augmented generation, exposed through FastAPI.",
+    tags: ["Bedrock", "LangGraph", "RAG", "FastAPI"],
+    icon: "chart",
+  },
+  {
+    when: "Along the way",
+    title: "Certified",
+    place: "Microsoft and Google Cloud",
+    text: "Earned the Microsoft Azure Administrator and DevOps Engineer Expert certifications, and the Google Cloud Professional Machine Learning Engineer certification.",
+    tags: ["AZ-104", "AZ-400", "Google Cloud Professional ML Engineer"],
+    icon: "cap",
+  },
+  {
     when: "2026",
     title: "Built this site",
     place: "Circuit Breaker",
-    text: "Learning Terraform and Kubernetes by building and running this site on AWS myself, end to end.",
+    text: "Running Terraform and Kubernetes in production on AWS by building and operating this site myself, end to end.",
     tags: ["Terraform", "Kubernetes", "AWS", "Docker"],
     icon: "server",
   },
@@ -227,7 +398,7 @@ export const JOURNEY: JourneyStop[] = [
     when: "Now",
     title: "Looking for what's next",
     place: "Hyderabad · remote or hybrid",
-    text: "Open to DevOps, platform and SRE roles. I reply within a day.",
+    text: "Open to data engineering, AI engineering, DevOps, platform and SRE roles. I reply within a day.",
     icon: "flag",
     now: true,
   },

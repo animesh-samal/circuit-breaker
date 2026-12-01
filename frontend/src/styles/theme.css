@@ -1121,6 +1121,14 @@ html:has(.qj[open]) {
   list-style: none;
 }
 
+/* Six figures fit three to a row; four stay in one row of four. Only on a wide
+   screen, where the two-column and one-column rules below take over. */
+@media (min-width: 1081px) {
+  .stat-grid:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .stat-card strong {
   display: block;
   margin-bottom: 0.4rem;
@@ -1194,6 +1202,66 @@ html:has(.qj[open]) {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--accent-2);
+}
+
+/* Certification badges: a compact row, wrapping to fewer columns as the screen
+   narrows. */
+.cert-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 0.9rem 1rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 250ms ease;
+}
+
+.cert--link:hover {
+  border-color: color-mix(in srgb, var(--accent-2) 40%, var(--border-strong));
+}
+
+.cert--link svg {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  color: var(--text-mute);
+}
+
+.cert-issuer {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.cert-name {
+  display: block;
+  margin-top: 0.4rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.cert-code {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-mute);
 }
 
 .job-points {
