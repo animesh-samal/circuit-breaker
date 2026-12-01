@@ -153,7 +153,7 @@ was found by running Safari's engine (WebKit) next to Chrome: a plain box with
 wrapper perspective drew flat there, and the same box with its own
 `perspective()` drew correctly.
 
-**One tunnel for every screen.** There is no phone version. Wide and tall
+**One tunnel for every screen.** (Phones no longer get it: see the stack entry below.) There is no phone version. Wide and tall
 screens get the same cards, the same count, the same controls and the same
 camera; only the scale and a few offsets change, chosen once in `measure()` from
 the shape of the screen. A tall screen fits the front card to its width and
@@ -161,6 +161,25 @@ centres it, turns the index into a row of chips along the top that scrolls
 sideways, and tucks the status badge under it. An earlier version dropped the
 index, the badge and half the cards on phones, which made the phone feel like a
 different site.
+
+**Phones get a stack of cards, not the tunnel.** Making the tunnel lighter helped
+but a phone is still the wrong place for it: it drew late and cut off cards, and
+a phone held upright cannot show a corridor the way a wide screen can. So on a
+window up to 820 pixels wide, or a touch phone on its side, the first screen is
+the same seven cards one under the other (`CardStack`). Each is pinned a little
+below the one before it, so the next card slides up over the last, which shrinks
+and dims a little as it goes; the scroll effect is one number per card (how much
+of it the next card has covered), turned into the shrink and dim by the
+stylesheet. There is no 3D, so there is nothing for the phone to run out of
+memory on. The picture on each card is the same miniature page as in the tunnel,
+scaled to fit, and the words under it are real text. The "Step inside" panel is
+the same one, shared. Wide screens keep the tunnel. Rejected: a sideways
+swipe carousel, because a sideways gesture fights the page's own scrolling on a
+phone, and the earlier idea of one tunnel that adapts to every screen, which is
+what was not working. Cost: two layouts to keep in step. They read the same
+cards from `buildTunnel`, so the content cannot drift apart. A short phone drops
+the one-line summary so a pinned card always fits, and a visitor who asked for
+less motion gets the cards plain, without the pinning.
 
 **The tunnel has to fit in a phone's graphics memory, so most cards are not kept.**
 Every card is its own graphics layer, and a phone draws at three times the

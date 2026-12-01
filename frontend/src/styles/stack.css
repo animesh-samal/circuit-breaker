@@ -1,0 +1,199 @@
+/* The card stack: the first screen of the home page on a phone.
+ *
+ * Plain cards, one under the other. Each is pinned a little below the one before
+ * it, so the next card slides up over it as you scroll. All the colours are the
+ * theme's, except the miniature page on each card, which is art and keeps its own
+ * colours exactly as it does in the tunnel. */
+
+.cs {
+  position: relative;
+  padding: 1rem 1rem 2.25rem;
+  scroll-margin-top: var(--nav-h);
+  background: radial-gradient(90% 40% at 50% 0%, var(--bg-alt) 0%, var(--bg) 80%);
+}
+
+[data-theme="ghibli"] .cs {
+  background: transparent;
+}
+
+.cs-live {
+  display: flex;
+  margin: 0 0 1rem;
+}
+
+/* ---- the cards ---------------------------------------------------------- */
+
+.cs-card {
+  /* --i is the card's place in the stack, --p how much of it the next card has
+     covered (set from the page's scroll position). */
+  --p: 0;
+  position: sticky;
+  top: calc(var(--nav-h) + 0.75rem + var(--i) * 0.55rem);
+  margin: 0 0 1.25rem;
+  padding: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--p) * 0.06));
+}
+
+/* Darkens a card as the next one covers it. */
+.cs-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--bg);
+  opacity: calc(var(--p) * 0.6);
+  pointer-events: none;
+}
+
+/* The miniature page, drawn at its own size and scaled to fit the card. */
+.cs-art {
+  position: relative;
+  height: calc(376px * var(--s, 0.55));
+  overflow: hidden;
+  border-radius: 0.85rem;
+}
+
+.cs-art .cs-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  border-radius: 0;
+  visibility: visible;
+  will-change: auto;
+  box-shadow: none;
+  cursor: default;
+  transform-origin: 0 0;
+  transform: scale(var(--s, 0.55));
+}
+
+.cs-meta {
+  padding: 0.95rem 0.35rem 0.35rem;
+}
+
+.cs-count {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+
+.cs-title {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.cs-say {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.cs-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-top: 0.95rem;
+  padding: 0 1.15rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.cs-step:hover {
+  border-color: var(--accent-2);
+}
+
+.cs-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.cs-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--text);
+}
+
+.cs-skip {
+  font-size: 0.8rem;
+  color: var(--text-mute);
+  text-decoration: none;
+}
+
+/* ---- short screens ------------------------------------------------------ */
+
+/* A short phone: leave the optional line out so a pinned card always fits. */
+@media (max-height: 700px) {
+  .cs-say {
+    display: none;
+  }
+}
+
+/* A phone on its side: no pinning, and each card is the picture beside its
+   words so it fits the height of the screen. */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .cs-card {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    gap: 1rem;
+    transform: none;
+  }
+
+  .cs-card::after {
+    display: none;
+  }
+
+  .cs-meta {
+    align-self: center;
+    padding-top: 0.35rem;
+  }
+
+  .cs-say {
+    display: block;
+  }
+}
+
+/* A visitor who asked for less motion gets the same cards, plain. */
+.cs[data-still="true"] .cs-card {
+  position: relative;
+  top: auto;
+  transform: none;
+}
+
+.cs[data-still="true"] .cs-card::after {
+  display: none;
+}
