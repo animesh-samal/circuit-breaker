@@ -390,7 +390,7 @@ function Tunnel() {
     >
       <div className="tn" ref={stickyRef} data-layout={layout}>
         <h1 id="tn-heading" className="sr-only">
-          Animesh Samal, machine learning and MLOps engineer in Hyderabad
+          Animesh Samal, Analyst, AI &amp; Data at Deloitte. Machine learning, data engineering and DevOps
         </h1>
 
         {/* The corridor is a picture. Everything in it is also in the detail

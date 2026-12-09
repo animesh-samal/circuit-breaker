@@ -15,11 +15,11 @@ export default function About() {
         <div className="about-grid">
           <Reveal className="about-copy">
             <p>
-              I build machine learning that runs in production, and the systems
-              that keep it running. I am an Analyst in Deloitte&rsquo;s AI &amp;
-              Data practice with 2+ years of experience. I lead the ML workstream
-              on a healthcare risk platform for 6 US states, and I am the
-              team&rsquo;s deployment lead and code reviewer.
+              I&rsquo;m an Analyst in Deloitte&rsquo;s AI &amp; Data practice, with
+              2+ years across machine learning, data engineering and DevOps. On
+              my team I lead the ML workstream for a healthcare risk platform
+              covering 6 US states. I rebuilt the data platform under it. I&rsquo;m
+              the deployment lead and code reviewer who ships it.
             </p>
             <p>
               I studied Electronics and Telecommunication Engineering at IGIT

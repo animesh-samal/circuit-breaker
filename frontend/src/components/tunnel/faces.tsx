@@ -44,7 +44,9 @@ export function FeaturedFace({ card, data }: { card: TunnelCard; data: TunnelDat
                 <div className="tf-hd tf-hd--xl">
                   Hi, I&rsquo;m <i>Animesh.</i>
                 </div>
-                <p className="tf-sm">I build machine learning that runs in production, and the systems that keep it running.</p>
+                <p className="tf-role">Analyst, AI &amp; Data at Deloitte</p>
+                <p className="tf-strengths">Machine Learning &middot; Data Engineering &middot; DevOps</p>
+                <p className="tf-sm">I build ML models, the data platforms they run on, and the pipelines that ship them.</p>
                 <span className="tf-pill">Say hello</span>
               </div>
             </div>

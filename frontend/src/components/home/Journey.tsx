@@ -208,7 +208,7 @@ export default function Journey() {
             eyebrow="Journey"
             title="How I got"
             accent="here."
-            lead="From an electronics degree to machine learning in production and my own Kubernetes cluster. Hover over or tap any stop to trace the road."
+            lead="From an electronics degree to machine learning, data platforms and my own Kubernetes cluster. Hover over or tap any stop to trace the road."
           />
         </Reveal>
 

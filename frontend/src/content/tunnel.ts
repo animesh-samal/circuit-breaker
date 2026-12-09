@@ -80,7 +80,7 @@ export const WALL_CODE: string[][] = [
   ["$ kubectl rollout status", 'deployment "web" successfully', "rolled out"],
 ];
 
-export const WALL_STACK = ["XGBoost", "MLflow", "Airflow", "Snowflake", "PySpark", "CI/CD", "Terraform", "AWS"];
+export const WALL_STACK = ["XGBoost", "PySpark", "Terraform", "MLflow", "Airflow", "Kubernetes", "Snowflake", "CI/CD"];
 
 const MAX_PROJECT_CARDS = 4;
 const NO_STAT: Stat = { value: "", label: "" };
@@ -153,12 +153,12 @@ export function buildTunnel(content: SiteContent): TunnelData {
       face: "hello",
       name: "Hello",
       kind: "Intro",
-      say: "ML and MLOps engineer at Deloitte, 2+ years. Open to relocating anywhere in India.",
+      say: "Analyst in Deloitte's AI & Data practice, 2+ years across machine learning, data engineering and DevOps. Open to relocating anywhere in India.",
       tone: 0,
       inside: {
         sub: "Intro",
         paragraphs: [
-          "I build machine learning that runs in production, and the systems that keep it running. Analyst, AI and Data at Deloitte USI, based in Hyderabad. Open to relocating anywhere in India.",
+          "I build ML models, the data platforms they run on, and the pipelines that ship them. Analyst, AI and Data at Deloitte USI, based in Hyderabad. Open to relocating anywhere in India.",
         ],
         facts: availability.map(({ label, value }) => ({ label, value })),
         chips: HERO_STACK,
@@ -199,7 +199,7 @@ export function buildTunnel(content: SiteContent): TunnelData {
       face: "skills",
       name: "Skills",
       kind: "Stack",
-      say: "Machine learning, MLOps, data pipelines and cloud.",
+      say: "Machine learning, data pipelines, CI/CD and cloud.",
       tone: 0,
       inside: {
         sub: "Skills, grouped",
@@ -214,7 +214,7 @@ export function buildTunnel(content: SiteContent): TunnelData {
       say: "I reply within a day.",
       tone: 0,
       inside: {
-        sub: "Open to ML engineering, MLOps, data engineering and platform roles",
+        sub: "Open to new opportunities. Open to relocating anywhere in India.",
         paragraphs: ["Based in Hyderabad, happy with remote or hybrid, and open to relocating anywhere in India. I reply within a day."],
         flow: EMAIL,
         facts: availability
@@ -233,8 +233,8 @@ export function buildTunnel(content: SiteContent): TunnelData {
     phrases: [...FOCUS, ...skill_groups.map((g) => g.title), ...skillItems.slice(0, 10)],
   };
 
-  const workTags = pickTags(job.stack, ["XGBoost", "MLflow", "PySpark", "Airflow"], 4);
-  const numbersTags = pickTags(job.stack, ["GitLab CI", "GitHub Actions", "Terraform"], 3);
+  const workTags = pickTags(job.stack, ["XGBoost", "PySpark", "Terraform", "GitLab CI"], 4);
+  const numbersTags = pickTags(job.stack, ["XGBoost", "Airflow", "GitLab CI"], 3);
 
   return { cards, lead, second, job, skillChips, workTags, numbersTags, material };
 }
