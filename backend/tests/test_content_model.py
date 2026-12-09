@@ -106,22 +106,49 @@ def test_list_sizes_are_limited() -> None:
         SiteContent(projects=[Project(**_project(id=f"p{i}")) for i in range(41)])
 
 
-def _job(points: int) -> dict[str, Any]:
-    return {
+def _job(**overrides: Any) -> dict[str, Any]:
+    base: dict[str, Any] = {
         "company": "Company",
         "role": "Role",
         "dates": "2024 to now",
-        "points": [f"Bullet {i}." for i in range(points)],
+        "groups": [{"title": "Group", "points": ["A bullet."]}],
         "stack": ["Python"],
     }
+    return {**base, **overrides}
 
 
-def test_a_job_may_list_sixteen_bullets_and_no_more() -> None:
-    # The built-in experience has thirteen. The limit is above that so the admin
-    # panel can save the content that ships with the site, and still bounded.
-    assert len(SiteContent(job=_job(16)).job.points) == 16  # type: ignore[arg-type, union-attr]
+def test_a_job_holds_grouped_bullets() -> None:
+    points = [f"Bullet {j}." for j in range(8)]
+    groups = [{"title": f"Group {i}", "points": points} for i in range(6)]
+    doc = SiteContent(job=_job(groups=groups))  # type: ignore[arg-type]
+    assert doc.job is not None
+    assert len(doc.job.groups) == 6
+
+
+@pytest.mark.parametrize(
+    "groups",
+    [
+        [],  # needs at least one group
+        [{"title": "G", "points": []}],  # a group needs a bullet
+        [{"title": "G", "points": [f"B{i}" for i in range(9)]}],  # at most eight a group
+        [{"title": "G", "points": ["B"]}] * 7,  # at most six groups
+        [{"title": "", "points": ["B"]}],  # a group needs a heading
+    ],
+)
+def test_job_groups_are_limited(groups: list[dict[str, Any]]) -> None:
     with pytest.raises(ValidationError):
-        SiteContent(job=_job(17))  # type: ignore[arg-type]
+        SiteContent(job=_job(groups=groups))  # type: ignore[arg-type]
+
+
+def test_an_older_flat_list_of_points_is_read_as_groups() -> None:
+    # A document saved before the bullets were grouped has `points`, not `groups`.
+    older = _job()
+    del older["groups"]
+    older["points"] = [f"Bullet {i}." for i in range(12)]
+    doc = SiteContent(job=older)  # type: ignore[arg-type]
+    assert doc.job is not None
+    assert [len(g.points) for g in doc.job.groups] == [8, 4]
+    assert doc.job.groups[0].title == "Work"
 
 
 def test_the_journey_cannot_be_emptied() -> None:

@@ -465,6 +465,21 @@ html:has(.tn-dialog[open]) {
   line-height: 1.7;
 }
 
+/* A card with a lot to say gets small headings between its groups of bullets. */
+.tn-dialog-group h3 {
+  margin: 1.6rem 0 0;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.tn-dialog-group .tn-dialog-points {
+  margin-top: 0.7rem;
+}
+
 .tn-dialog-flow {
   margin: 1.1rem 0 0;
   font-size: 0.8125rem;

@@ -29,6 +29,8 @@ export interface Inside {
   sub: string;
   paragraphs?: string[];
   points?: string[];
+  /* Bullets under small headings, for the card that has a lot to say. */
+  groups?: Array<{ title: string; points: string[] }>;
   flow?: string;
   facts?: Array<{ label: string; value: string }>;
   chips?: string[];
@@ -65,8 +67,6 @@ export interface TunnelData {
   /* A few tools for the small tags on the work and numbers cards. */
   workTags: string[];
   numbersTags: string[];
-  /* The job title as the cards show it, without the "I". */
-  cardRole: string;
   material: WallMaterial;
 }
 
@@ -80,7 +80,7 @@ export const WALL_CODE: string[][] = [
   ["$ kubectl rollout status", 'deployment "web" successfully', "rolled out"],
 ];
 
-export const WALL_STACK = ["PySpark", "Databricks", "Bedrock", "CI/CD", "Terraform", "AWS", "Kubernetes", "Python"];
+export const WALL_STACK = ["XGBoost", "MLflow", "Airflow", "Snowflake", "PySpark", "CI/CD", "Terraform", "AWS"];
 
 const MAX_PROJECT_CARDS = 4;
 const NO_STAT: Stat = { value: "", label: "" };
@@ -88,12 +88,6 @@ const NO_STAT: Stat = { value: "", label: "" };
 /* "Deloitte USI — AI & Data" -> "Deloitte USI". */
 function shortName(company: string): string {
   return company.split(/\s[—–·|-]\s/)[0]?.trim() || company;
-}
-
-/* "AI and Data Engineer I · deployment lead" -> "AI and Data Engineer · deployment
-   lead". The formal title carries the "I"; the cards use the plain form. */
-function cardRole(role: string): string {
-  return role.replace(/\bEngineer I\b/, "Engineer");
 }
 
 /* The tools from `wanted` that the job lists, in that order. If the job lists
@@ -152,7 +146,6 @@ export function buildTunnel(content: SiteContent): TunnelData {
   const skillItems = skill_groups.flatMap((g) => g.items);
   // Two from each group, so the chips show every area and not only the first group.
   const skillChips = skill_groups.flatMap((g) => g.items.slice(0, 2)).slice(0, 15);
-  const role = cardRole(job.role);
 
   const cards: TunnelCard[] = [
     {
@@ -160,12 +153,12 @@ export function buildTunnel(content: SiteContent): TunnelData {
       face: "hello",
       name: "Hello",
       kind: "Intro",
-      say: "AI, data and DevOps engineer in Hyderabad. Open to work.",
+      say: "ML and MLOps engineer at Deloitte, 2+ years. Open to relocating anywhere in India.",
       tone: 0,
       inside: {
         sub: "Intro",
         paragraphs: [
-          "I build data pipelines, AI systems and the pipelines that ship them. AI and Data Engineer I at Deloitte USI, based in Hyderabad.",
+          "I build machine learning that runs in production, and the systems that keep it running. Analyst, AI and Data at Deloitte USI, based in Hyderabad. Open to relocating anywhere in India.",
         ],
         facts: availability.map(({ label, value }) => ({ label, value })),
         chips: HERO_STACK,
@@ -176,12 +169,12 @@ export function buildTunnel(content: SiteContent): TunnelData {
       face: "work",
       name: shortName(job.company),
       kind: `Work · ${job.dates}`,
-      say: role,
+      say: job.role,
       tone: 0,
       inside: {
         sub: `${job.company} · ${job.dates}`,
         paragraphs: [`${job.role}.`],
-        points: job.points,
+        groups: job.groups,
         chips: job.stack,
       },
     },
@@ -206,7 +199,7 @@ export function buildTunnel(content: SiteContent): TunnelData {
       face: "skills",
       name: "Skills",
       kind: "Stack",
-      say: "Data, AI, pipelines, clusters and cloud.",
+      say: "Machine learning, MLOps, data pipelines and cloud.",
       tone: 0,
       inside: {
         sub: "Skills, grouped",
@@ -221,8 +214,8 @@ export function buildTunnel(content: SiteContent): TunnelData {
       say: "I reply within a day.",
       tone: 0,
       inside: {
-        sub: "Open to data engineering, AI engineering, DevOps, platform and SRE roles",
-        paragraphs: ["Based in Hyderabad, happy with remote or hybrid. I reply within a day."],
+        sub: "Open to ML engineering, MLOps, data engineering and platform roles",
+        paragraphs: ["Based in Hyderabad, happy with remote or hybrid, and open to relocating anywhere in India. I reply within a day."],
         flow: EMAIL,
         facts: availability
           .filter((row) => row.label === "Status" || row.label === "Timezone")
@@ -240,8 +233,8 @@ export function buildTunnel(content: SiteContent): TunnelData {
     phrases: [...FOCUS, ...skill_groups.map((g) => g.title), ...skillItems.slice(0, 10)],
   };
 
-  const workTags = pickTags(job.stack, ["PySpark", "Databricks", "Amazon Bedrock", "GitLab CI"], 4);
-  const numbersTags = pickTags(job.stack, ["GitLab CI", "GitHub Actions", "SAST"], 3);
+  const workTags = pickTags(job.stack, ["XGBoost", "MLflow", "PySpark", "Airflow"], 4);
+  const numbersTags = pickTags(job.stack, ["GitLab CI", "GitHub Actions", "Terraform"], 3);
 
-  return { cards, lead, second, job, skillChips, workTags, numbersTags, cardRole: role, material };
+  return { cards, lead, second, job, skillChips, workTags, numbersTags, material };
 }

@@ -23,11 +23,16 @@ export default function Experience() {
               <div>
                 <h3>{job.company}</h3>
                 <p className="job-role">{job.role}</p>
-                <ul className="job-points">
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
+                {job.groups.map((group) => (
+                  <section key={group.title} aria-label={group.title}>
+                    <h4 className="job-group">{group.title}</h4>
+                    <ul className="job-points">
+                      {group.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
                 <p className="tech-line">{job.stack.join(" · ")}</p>
               </div>
             </article>

@@ -162,20 +162,21 @@ sideways, and tucks the status badge under it. An earlier version dropped the
 index, the badge and half the cards on phones, which made the phone feel like a
 different site.
 
-**The site says three things, and the formal title is kept apart from the label.** It
-used to present one role, DevOps engineer. The work is data engineering, agentic
-AI and DevOps, so the title, the hero line, the intro card, About, the skills,
-the journey and the projects now cover all three, and DevOps is one of them
-rather than the label. The formal title is "AI and Data Engineer I" and appears
-where a formal title does (the experience entry and the detail panel). The cards
-and the page title use the shorter "AI and Data Engineer", made by one small
-function from the same field, so there is still one place to edit it.
-Certifications and the award live in `profile.ts` and not in the content the
-admin panel edits, because they rarely change and a new editor for them would be
-more code than the lines it saves. A certification gets a link by adding a `url`
-to its entry. The job's list of bullets may now be sixteen long, up from twelve,
-so the admin panel can save the experience that ships with the site, which has
-thirteen.
+**The site leads with machine learning and MLOps, and the experience is grouped.**
+The site first presented one role, DevOps engineer, then three (data, AI and
+DevOps). The work that carries the most weight is machine learning in production
+and the data platform under it, so the title, the hero line, the intro card, the
+numbers, the skills and the About text now lead with that, and DevOps is the last
+of four groups of bullets (machine learning, MLOps, data platform, delivery and
+security) rather than the label. The formal title, "Analyst, AI and Data", is
+used exactly; what follows the dot on the card ("ML and deployment lead") is
+what I lead. The experience bullets are stored as groups, each with a small
+heading, instead of one flat list: `job.groups` replaces `job.points`. A
+document saved before the change has `points`, so both the API and the page read
+a flat list as a single group, and nothing that was saved breaks. A job holds up
+to six groups of up to eight bullets. Certifications and the award stay in
+`profile.ts` and not in the content the admin panel edits, because they rarely
+change and an editor for them would be more code than the lines it saves.
 
 **Phones get a stack of cards, not the tunnel.** Making the tunnel lighter helped
 but a phone is still the wrong place for it: it drew late and cut off cards, and

@@ -4,6 +4,7 @@ import type {
   AvailabilityRow,
   Education,
   Job,
+  JobGroup,
   JourneyStop,
   SiteProject,
   SkillGroup,
@@ -250,6 +251,35 @@ export function ProfileEditor({
    Experience and education
    --------------------------------------------------------------------------- */
 
+/* The bullets of the job, in groups that each get a small heading. */
+function JobGroupsEditor({ groups, onChange }: { groups: JobGroup[]; onChange: (groups: JobGroup[]) => void }) {
+  return (
+    <div className="adm-stack">
+      {groups.map((group, i) => (
+        <article className="adm-card" key={i}>
+          <div className="adm-list-row adm-list-row--wide">
+            <div className="adm-form">
+              <TextInput label="Heading" value={group.title} max={60} onChange={(v) => onChange(replaceAt(groups, i, { ...group, title: v }))} />
+              <StringList label="Points" noun="Point" values={group.points} max={8} onChange={(points) => onChange(replaceAt(groups, i, { ...group, points }))} />
+            </div>
+            <RowButtons
+              index={i}
+              count={groups.length}
+              noun={`group ${i + 1}`}
+              canRemove={groups.length > 1}
+              onMove={(from, to) => onChange(arrayMove(groups, from, to))}
+              onRemove={() => onChange(groups.filter((_, j) => j !== i))}
+            />
+          </div>
+        </article>
+      ))}
+      <AddButton disabled={groups.length >= 6} onClick={() => onChange([...groups, { title: "", points: [""] }])}>
+        Add a group of points
+      </AddButton>
+    </div>
+  );
+}
+
 export function ExperienceEditor({
   job,
   education,
@@ -269,7 +299,7 @@ export function ExperienceEditor({
           <TextInput label="Company" value={job.company} max={200} onChange={(v) => onJob({ ...job, company: v })} />
           <TextInput label="Role" value={job.role} max={200} onChange={(v) => onJob({ ...job, role: v })} />
           <TextInput label="Dates" value={job.dates} max={60} hint="For example: Oct 2024 — present" onChange={(v) => onJob({ ...job, dates: v })} />
-          <StringList label="What I did" noun="Point" values={job.points} max={16} onChange={(points) => onJob({ ...job, points })} />
+          <JobGroupsEditor groups={job.groups} onChange={(groups) => onJob({ ...job, groups })} />
           <ChipsInput label="Tools" values={job.stack} onChange={(stack) => onJob({ ...job, stack })} />
         </div>
       </fieldset>
