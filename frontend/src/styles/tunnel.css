@@ -755,9 +755,24 @@ html:has(.tn-dialog[open]) {
   margin: auto 0;
 }
 
+/* The title under the name, and the three strengths in one line. The three
+   share one style on purpose: none of them is the headline. */
+.tf-hello-body .tf-role {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tf-hello-body .tf-strengths {
+  margin: 3px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
 .tf-hello-body .tf-sm {
-  max-width: 26ch;
-  margin-top: 12px;
+  max-width: 28ch;
+  margin-top: 10px;
   font-size: 12px;
 }
 

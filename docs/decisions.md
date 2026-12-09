@@ -162,21 +162,23 @@ sideways, and tucks the status badge under it. An earlier version dropped the
 index, the badge and half the cards on phones, which made the phone feel like a
 different site.
 
-**The site leads with machine learning and MLOps, and the experience is grouped.**
-The site first presented one role, DevOps engineer, then three (data, AI and
-DevOps). The work that carries the most weight is machine learning in production
-and the data platform under it, so the title, the hero line, the intro card, the
-numbers, the skills and the About text now lead with that, and DevOps is the last
-of four groups of bullets (machine learning, MLOps, data platform, delivery and
-security) rather than the label. The formal title, "Analyst, AI and Data", is
-used exactly; what follows the dot on the card ("ML and deployment lead") is
-what I lead. The experience bullets are stored as groups, each with a small
-heading, instead of one flat list: `job.groups` replaces `job.points`. A
-document saved before the change has `points`, so both the API and the page read
-a flat list as a single group, and nothing that was saved breaks. A job holds up
-to six groups of up to eight bullets. Certifications and the award stay in
-`profile.ts` and not in the content the admin panel edits, because they rarely
-change and an editor for them would be more code than the lines it saves.
+**The site gives machine learning, data engineering and DevOps equal weight, and an
+update only adds.** One update put machine learning first and, in doing so,
+replaced seven data engineering and DevOps bullets and five impact numbers. That
+made the site read as an ML profile with some DevOps on the side, which is not
+how the work splits. The rule now: an update never removes or shortens existing
+data engineering or DevOps content; when new copy overlaps an old item, the two
+are merged into one. The experience is stored as three groups with small
+headings (machine learning and MLOps, data engineering, DevOps and delivery) of
+about the same length, the numbers row has two figures per strength, one of each
+in every column, and the skills and tags are mixed across the three. The formal
+title, "Analyst, AI and Data", is used exactly. Availability is stated once, as
+"Open to new opportunities. Open to relocating anywhere in India.", and the site
+no longer lists the kinds of role. The bullets are `job.groups`, not a flat
+`job.points`; a document saved in the older flat shape is read as one group, so
+nothing saved breaks. A job holds up to six groups of up to eight bullets.
+Certifications and the award stay in `profile.ts`, not in the content the admin
+panel edits, because they rarely change.
 
 **Phones get a stack of cards, not the tunnel.** Making the tunnel lighter helped
 but a phone is still the wrong place for it: it drew late and cut off cards, and
