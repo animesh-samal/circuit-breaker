@@ -30,6 +30,17 @@ function InsideBody({ card }: { card: TunnelCard }) {
         </ul>
       )}
 
+      {inside.groups?.map((g) => (
+        <section key={g.title} className="tn-dialog-group">
+          <h3>{g.title}</h3>
+          <ul className="tn-dialog-points">
+            {g.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
       {inside.flow && <p className="tn-dialog-flow mono">{inside.flow}</p>}
 
       {inside.facts && (

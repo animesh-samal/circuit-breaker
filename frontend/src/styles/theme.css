@@ -1204,6 +1204,24 @@ html:has(.qj[open]) {
   color: var(--accent-2);
 }
 
+/* The small headings that split the bullets of a job into groups. */
+.job-group {
+  margin: 1.6rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.job-group:first-of-type {
+  margin-top: 0;
+}
+
+.job-group + .job-points {
+  margin-top: 0.7rem;
+}
+
 /* Certification badges: a compact row, wrapping to fewer columns as the screen
    narrows. */
 .cert-row {

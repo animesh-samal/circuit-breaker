@@ -15,24 +15,22 @@ export default function About() {
         <div className="about-grid">
           <Reveal className="about-copy">
             <p>
+              I build machine learning that runs in production, and the systems
+              that keep it running. I am an Analyst in Deloitte&rsquo;s AI &amp;
+              Data practice with 2+ years of experience. I lead the ML workstream
+              on a healthcare risk platform for 6 US states, and I am the
+              team&rsquo;s deployment lead and code reviewer.
+            </p>
+            <p>
               I studied Electronics and Telecommunication Engineering at IGIT
               Sarang, and spent most of it closer to signals and circuits than to
               servers. My thesis used gradient boosting to optimise solar panel
               tilt angles.
             </p>
-            <p>
-              I joined Deloitte in October 2024 on the data side. I moved Python
-              ETL onto Spark and Databricks, fixed jobs that scan up to 2.6
-              billion rows, and built an agentic AI platform on Amazon Bedrock.
-              I also took ownership of releases, the branching strategy and
-              CI/CD, because deploying had taken thirty minutes of somebody&rsquo;s
-              afternoon. I am one person who builds the data and AI systems and
-              also ships them.
-            </p>
 
             <h3>What I&rsquo;m doing now</h3>
             <p>
-              Going deeper on agentic AI and data platforms at work. Outside work I
+              Going deeper on machine learning in production and on data platforms at work. Outside work I
               keep running this site, Circuit Breaker, as a production lab:
               Terraform, Kubernetes and a real release pipeline that I operate end
               to end.

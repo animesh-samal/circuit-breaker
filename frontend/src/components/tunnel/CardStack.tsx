@@ -107,7 +107,7 @@ export default function CardStack() {
   return (
     <section id="home" className="cs" data-still={reduced ? "true" : undefined} aria-labelledby="cs-heading">
       <h1 id="cs-heading" className="sr-only">
-        Animesh Samal, AI, data and DevOps engineer in Hyderabad
+        Animesh Samal, machine learning and MLOps engineer in Hyderabad
       </h1>
 
       <div className="cs-live">

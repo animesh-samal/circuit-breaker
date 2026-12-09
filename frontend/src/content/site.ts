@@ -18,11 +18,12 @@ import {
   PROJECTS,
   SKILL_GROUPS,
   STATS,
+  type JobGroup,
   type JourneyStop,
   type Project,
 } from "./profile";
 
-export type { JourneyStop };
+export type { JobGroup, JourneyStop };
 
 export interface AvailabilityRow {
   label: string;
@@ -39,7 +40,8 @@ export interface Job {
   company: string;
   role: string;
   dates: string;
-  points: string[];
+  /* The bullets, in a few groups each under a small heading. */
+  groups: JobGroup[];
   stack: string[];
 }
 
@@ -118,6 +120,19 @@ export const DEFAULT_CONTENT: SiteContent = {
   journey: JOURNEY,
 };
 
+/* A job saved before the bullets were grouped has one flat list, `points`. It is
+   read as a single group so it still shows. */
+function jobFrom(value: unknown, fallback: Job): Job {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return fallback;
+  const saved = value as Record<string, unknown>;
+  if (Array.isArray(saved.groups)) return value as Job;
+  if (Array.isArray(saved.points)) {
+    const { points, ...rest } = saved;
+    return { ...(rest as unknown as Job), groups: [{ title: "Work", points: points as string[] }] };
+  }
+  return fallback;
+}
+
 /* Lay a saved document over the built-in one. A field that is absent keeps the
    built-in value; a field that is present replaces it whole. The saved document
    came through the API's checks, but it is read as untrusted all the same: each
@@ -132,7 +147,7 @@ export function mergeContent(base: SiteContent, saved: unknown): SiteContent {
   return {
     availability: list(s.availability, base.availability),
     stats: list(s.stats, base.stats),
-    job: obj(s.job, base.job),
+    job: jobFrom(s.job, base.job),
     education: obj(s.education, base.education),
     skill_groups: list(s.skill_groups, base.skill_groups),
     projects: list(s.projects, base.projects),

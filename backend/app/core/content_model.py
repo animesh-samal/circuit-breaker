@@ -21,9 +21,16 @@ document or an empty database still gives a complete page.
 from __future__ import annotations
 
 import re
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_validator,
+)
 
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
@@ -65,12 +72,37 @@ class Stat(_Strict):
     label: Line
 
 
+class JobGroup(_Strict):
+    """A few bullets under one small heading, such as "MLOps"."""
+
+    title: Label
+    points: Annotated[list[Paragraph], Field(min_length=1, max_length=8)]
+
+
 class Job(_Strict):
     company: Line
     role: Line
     dates: Label
-    points: Annotated[list[Paragraph], Field(min_length=1, max_length=16)]
+    groups: Annotated[list[JobGroup], Field(min_length=1, max_length=6)]
     stack: Annotated[list[Tag], Field(max_length=24)]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _flat_points_become_groups(cls, data: Any) -> Any:
+        """Accept the older shape, a flat list of `points`, as groups of eight.
+
+        A document saved before the bullets were grouped has `points` and no
+        `groups`. It is read as groups all headed "Work", so it still shows and
+        can be saved again.
+        """
+        if isinstance(data, dict) and "groups" not in data and isinstance(data.get("points"), list):
+            points = data["points"]
+            rest = {k: v for k, v in data.items() if k != "points"}
+            groups = [
+                {"title": "Work", "points": points[i : i + 8]} for i in range(0, len(points), 8)
+            ]
+            return {**rest, "groups": groups}
+        return data
 
 
 class Education(_Strict):
