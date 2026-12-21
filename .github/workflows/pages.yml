@@ -1,0 +1,92 @@
+# Publish the static copy of the site to GitHub Pages. Triggered by the same
+# version tag as the AWS release, and only when the repository variable
+# DEPLOY_TARGET is "pages". Until you set it, nothing here runs and the AWS
+# release (release.yml) stays the one that deploys.
+#
+# The static copy needs no server, no cluster and no AWS account. It is the same
+# site built with VITE_STATIC_MODE=true: the infrastructure console runs on a
+# labelled simulation in the browser. See docs/cost.md for what that saves and
+# how to switch over and back.
+#
+# One-time setup in GitHub: Settings > Pages > Source: "GitHub Actions", then set
+# the custom domain to animesh.space. At the DNS provider, point the domain at
+# GitHub Pages (docs/cost.md has the records).
+
+name: Publish static site
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # A manual run always builds, so a first publish can be tried before the
+    # variable is switched.
+    if: ${{ vars.DEPLOY_TARGET == 'pages' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Resolve version
+        id: v
+        run: |
+          echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=dev" >> "$GITHUB_OUTPUT"
+          fi
+
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+
+      - name: Build the static copy
+        working-directory: frontend
+        env:
+          VITE_STATIC_MODE: "true"
+          VITE_GIT_SHA: ${{ steps.v.outputs.sha }}
+          VITE_GIT_TAG: ${{ steps.v.outputs.tag }}
+        run: npm run build
+
+      # GitHub Pages serves 404.html for any address it has no file for. Giving
+      # it the app's own page lets a refresh on /infrastructure or a shared deep
+      # link open the app, which then shows the right page. CNAME keeps the
+      # custom domain attached on every publish, and .nojekyll stops Pages from
+      # processing the files.
+      - name: Prepare for Pages
+        working-directory: frontend/dist
+        run: |
+          cp index.html 404.html
+          echo "animesh.space" > CNAME
+          touch .nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

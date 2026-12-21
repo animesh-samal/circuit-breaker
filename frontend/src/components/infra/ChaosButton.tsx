@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { api, ApiError } from "../../lib/api";
+import { STATIC_MODE } from "../../lib/mode";
 
 interface Props {
   onKilled: () => void;
@@ -67,6 +68,7 @@ export default function ChaosButton({ onKilled }: Props) {
         <p style={{ margin: "0.5rem 0 0", fontSize: "0.875rem", color: "var(--text-dim)" }}>
           Delete a running API pod and watch Kubernetes reschedule it. The
           replica floor prevents this from taking the last healthy one.
+          {STATIC_MODE && " This copy of the site has no cluster, so the pod is simulated."}
         </p>
       </div>
 

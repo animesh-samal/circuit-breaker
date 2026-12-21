@@ -1,4 +1,5 @@
 import type { Envelope } from "../../lib/api";
+import { STATIC_MODE } from "../../lib/mode";
 
 /* Every panel states where its data came from. Stale numbers presented as
  * current are worse than an error, because they remove the reader's ability to
@@ -13,7 +14,9 @@ export default function Provenance({ env }: { env: Envelope<unknown> | null }) {
       : "var(--ok)";
 
   const text = env.mock
-    ? "mock data"
+    ? STATIC_MODE
+      ? "demo data"
+      : "mock data"
     : env.source === "live"
       ? "live"
       : env.source === "cache"

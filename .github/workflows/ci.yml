@@ -102,6 +102,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      # The static copy (see docs/cost.md) is a second build of the same code.
+      # Built here too so it cannot quietly stop working between releases.
+      - name: Build (static copy)
+        run: npm run build
+        env:
+          VITE_STATIC_MODE: "true"
+
   # Secret scanning runs on everything, always. It is the one check whose value
   # comes from never being skipped.
   secrets:

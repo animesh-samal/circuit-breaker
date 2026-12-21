@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import { STATIC_MODE } from "../../lib/mode";
 import { ledClass, useSystemStatus, type Health } from "../../lib/systemStatus";
 
 const BADGE: Record<Health, { title: string; detail: string }> = {
@@ -17,7 +18,8 @@ export default function LiveBadge() {
   const badge = BADGE[health];
   // A local build has no tag to report; "serving unknown" would read as a fault.
   const tag = version && version.git_tag !== "unknown" ? version.git_tag : null;
-  const detail = health === "ok" && tag ? `serving ${tag}` : badge.detail;
+  // A static copy has no cluster to report on, and says so.
+  const detail = STATIC_MODE ? "simulated cluster" : health === "ok" && tag ? `serving ${tag}` : badge.detail;
 
   return (
     <Link to="/infrastructure" className="live-badge">

@@ -199,6 +199,28 @@ cards from `buildTunnel`, so the content cannot drift apart. A short phone drops
 the one-line summary so a pinned card always fits, and a visitor who asked for
 less motion gets the cards plain, without the pinning.
 
+**A static copy of the site, with a labelled simulation in place of the cluster, to
+stop the running cost.** The cluster is one server, an address and a disk, about
+$13 to $22 a month before credits, to show a portfolio that a few people open a
+week. A second build of the same code (`VITE_STATIC_MODE=true`) needs none of it:
+it is plain files for GitHub Pages, and the infrastructure console runs on a
+stand-in for the API that lives in the browser (`demoApi.ts`) and answers the same
+paths in the same shapes, so no page had to change. Rejected: serving the real
+pages from S3 and CloudFront with the API on Lambda, which keeps AWS, DNS and an
+account to look after for a cost that is small but not zero; and simply making
+the cluster smaller, which saves a few dollars and keeps all the upkeep. What the
+copy gives up is stated on the page and not hidden. Every simulated panel says
+"demo data", the intro says there is no cluster, and the status badge says
+"simulated cluster", because the existing rule for mock data is that it must
+never be mistaken for real telemetry; claiming "live from Kubernetes" with
+nothing behind it would be worse than a small label. The deploy history is the
+one real panel, copied up to the last release before the switch. The admin panel
+needs a database and a bucket, so it is off in the static copy, and the CV is the
+file in `public/`. The normal build is unchanged and does not contain the
+simulation, so going back to the cluster is a DNS change and a `terraform apply`.
+The release workflow is gated by the repository variable `DEPLOY_TARGET`, so
+nothing changes until it is set. The steps are in `docs/cost.md`.
+
 **The tunnel has to fit in a phone's graphics memory, so most cards are not kept.**
 Every card is its own graphics layer, and a phone draws at three times the
 pixel density of a desktop screen, so a hundred and twelve wall cards plus the

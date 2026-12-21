@@ -1,4 +1,5 @@
 import { api } from "../lib/api";
+import { STATIC_MODE } from "../lib/mode";
 import { usePolling } from "../lib/usePolling";
 import { PageHead } from "../components/SectionHead";
 import ChaosButton from "../components/infra/ChaosButton";
@@ -48,14 +49,24 @@ export default function Infrastructure() {
   return (
     <div className="container page">
       <PageHead
-        eyebrow="Live console"
+        eyebrow={STATIC_MODE ? "Console" : "Live console"}
         title="Infrastructure"
         lead={
-          <>
-            Everything below is read from the running system when you load this
-            page &mdash; the Kubernetes API for pods, CloudWatch for metrics, Cost
-            Explorer for spend. Nothing here is a screenshot.
-          </>
+          STATIC_MODE ? (
+            <>
+              This copy of the site has no cluster behind it, to keep the running
+              cost near zero. The panels below run on a simulation of the cluster
+              that served it, so the numbers are made up, except the deploy
+              history, which is the real record. The Kubernetes manifests and the
+              Terraform for the real thing are in the repository.
+            </>
+          ) : (
+            <>
+              Everything below is read from the running system when you load this
+              page &mdash; the Kubernetes API for pods, CloudWatch for metrics, Cost
+              Explorer for spend. Nothing here is a screenshot.
+            </>
+          )
         }
       />
 

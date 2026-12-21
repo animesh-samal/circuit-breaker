@@ -1,4 +1,5 @@
 import { useContent } from "../../lib/content";
+import { STATIC_MODE } from "../../lib/mode";
 import Reveal from "../Reveal";
 import { SectionHead } from "../SectionHead";
 
@@ -30,10 +31,10 @@ export default function About() {
 
             <h3>What I&rsquo;m doing now</h3>
             <p>
-              Going deeper on machine learning in production and on data platforms at work. Outside work I
-              keep running this site, Circuit Breaker, as a production lab:
-              Terraform, Kubernetes and a real release pipeline that I operate end
-              to end.
+              Going deeper on machine learning in production and on data platforms at work.{" "}
+              {STATIC_MODE
+                ? "Outside work I built and ran this site, Circuit Breaker, as a production lab: Terraform, Kubernetes and a real release pipeline, all in the repository."
+                : "Outside work I keep running this site, Circuit Breaker, as a production lab: Terraform, Kubernetes and a real release pipeline that I operate end to end."}
             </p>
           </Reveal>
 
@@ -50,9 +51,10 @@ export default function About() {
               </p>
               <p>
                 Same idea, same name, two disciplines &mdash; which is roughly the
-                route I took. This site implements the software version around
-                every call it makes to AWS, and shows the state of each breaker on
-                the infrastructure page.
+                route I took.{" "}
+                {STATIC_MODE
+                  ? "The software version is implemented around every call the API makes to AWS, and the infrastructure page shows the state of each breaker, here on demo data."
+                  : "This site implements the software version around every call it makes to AWS, and shows the state of each breaker on the infrastructure page."}
               </p>
             </aside>
           </Reveal>
