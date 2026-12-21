@@ -28,6 +28,10 @@ env:
 
 jobs:
   release:
+    # Once the site is published as a static copy (pages.yml), set the repository
+    # variable DEPLOY_TARGET to "pages" and this stops deploying to AWS. Leave it
+    # unset, or set to "aws", to deploy to the cluster as before.
+    if: ${{ vars.DEPLOY_TARGET != 'pages' }}
     runs-on: ubuntu-latest
     environment: production # gives you a place to add manual approval later
 

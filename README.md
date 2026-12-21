@@ -107,6 +107,10 @@ a rollback meaningful — every deploy maps to exactly one immutable tag.
 
 ## Cost
 
+What the site costs, how to see the real bill, and the static copy that costs
+close to nothing: [`docs/cost.md`](docs/cost.md).
+
+
 | | Monthly |
 |---|---|
 | EC2 `t3.small` | ~$15.50 |

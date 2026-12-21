@@ -4,13 +4,15 @@
  * update is an edit to this file and nothing else. Same idea as posts.ts.
  */
 
+import { STATIC_MODE } from "../lib/mode";
+
 export const GITHUB = "https://github.com/animesh-samal";
 export const LINKEDIN = "https://www.linkedin.com/in/animesh-samal-a63366b9/";
 export const EMAIL = "animesh7667@gmail.com";
 /* The CV link goes through the API, which serves the latest upload from the admin
    panel and falls back to the PDF that ships with the site (public/Animesh_Samal_CV.pdf)
    until one has been uploaded. */
-export const CV = "/api/cv";
+export const CV = STATIC_MODE ? "/Animesh_Samal_CV.pdf" : "/api/cv";
 
 export const CONTACT_LINKS: Array<{ label: string; text: string; href: string; icon: "mail" | "linkedin" | "github" }> = [
   { label: "Email", text: EMAIL, href: `mailto:${EMAIL}`, icon: "mail" },
@@ -372,8 +374,9 @@ export const PROJECTS: Project[] = [
     blurb:
       "A React and FastAPI application on Kubernetes, provisioned with Terraform and shipped by a tag-triggered pipeline. It reports its own pod status, deploy history, response times and running cost, and exposes a control that deletes a container so you can watch it recover.",
     flow: "git tag → GitHub Actions (build · scan · push) → ECR → SSM → k3s on EC2",
-    extra:
-      "The infrastructure page reads live from the Kubernetes API and CloudWatch. Nothing on it is a screenshot.",
+    extra: STATIC_MODE
+      ? "To keep the running cost near zero, this copy of the site is a static build with no cluster behind it. The infrastructure page runs on a simulation, marked as demo data, and its deploy history is the real record. The cluster, the Terraform and the pipeline are all in the repository."
+      : "The infrastructure page reads live from the Kubernetes API and CloudWatch. Nothing on it is a screenshot.",
     stack: ["Terraform", "Kubernetes", "Docker", "GitHub Actions", "AWS", "FastAPI", "React"],
     source: `${GITHUB}/circuit-breaker`,
     live: "/infrastructure",
@@ -488,7 +491,9 @@ export const JOURNEY: JourneyStop[] = [
     when: "2026",
     title: "Built this site",
     place: "Circuit Breaker",
-    text: "Running Terraform and Kubernetes in production on AWS by building and operating this site myself, end to end.",
+    text: STATIC_MODE
+      ? "Ran Terraform and Kubernetes in production on AWS by building and operating this site myself, end to end. It is now a static build to keep the cost near zero."
+      : "Running Terraform and Kubernetes in production on AWS by building and operating this site myself, end to end.",
     tags: ["Terraform", "Kubernetes", "AWS", "Docker"],
     icon: "server",
   },
